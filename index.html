@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Input Variants</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <h1>CSS Units Explorer</h1>
+        <p class="subtitle">
+          Learn how px, rem, em, %, vw, and ch affect font-size and padding with
+          live controls.
+        </p>
+      </div>
+    </header>
+
+    <div class="container">
+      <section class="controls">
+        <div class="control-group">
+          <h3>Root font-size (affects rem)</h3>
+          <div class="control-row">
+            <input
+              type="range"
+              id="root-size-slider"
+              min="12"
+              max="24"
+              value="16"
+            />
+            <span>Current: <strong id="current-root-size">16px</strong></span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>Parent font-size (affects em)</h3>
+          <div class="control-row">
+            <input
+              type="range"
+              id="parent-size-slider"
+              min="12"
+              max="28"
+              value="20"
+            />
+            <span>Current: <strong id="current-parent-size">20px</strong></span>
+          </div>
+          <p class="note">Elements inside this box scale with em:</p>
+          <div class="parent-em-box em-control-target">
+            <label for="input-em-demo"
+              >EM Demo (font-size and padding in em)</label
+            >
+            <input
+              type="text"
+              id="input-em-demo"
+              class="input-field input-medium-em"
+              placeholder="Try changing the Parent font-size slider"
+            />
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>Input width (affects % padding)</h3>
+          <div class="control-row">
+            <input
+              type="range"
+              id="width-slider"
+              min="200"
+              max="500"
+              value="250"
+            />
+            <span>Current: <strong id="current-width">250px</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>REM vs PX</h2>
+        <p>
+          rem is relative to the root font-size; px is fixed. Change the Root
+          font-size above and compare:
+        </p>
+        <div class="unit-grid">
+          <div class="card">
+            <span class="badge">rem</span>
+            <label for="input-small">Small Input</label>
+            <input
+              type="text"
+              id="input-small"
+              class="input-field input-small"
+              placeholder="Enter text (Small, rem)"
+            />
+            <label for="input-medium">Medium Input</label>
+            <input
+              type="text"
+              id="input-medium"
+              class="input-field input-medium"
+              placeholder="Enter text (Medium, rem)"
+            />
+            <label for="input-large">Large Input</label>
+            <input
+              type="text"
+              id="input-large"
+              class="input-field input-large"
+              placeholder="Enter text (Large, rem)"
+            />
+          </div>
+
+          <div class="card">
+            <span class="badge">px</span>
+            <label for="input-small-px">Small Input (px)</label>
+            <input
+              type="text"
+              id="input-small-px"
+              class="input-field input-small-px"
+              placeholder="Enter text (Small, px)"
+            />
+            <label for="input-medium-px">Medium Input (px)</label>
+            <input
+              type="text"
+              id="input-medium-px"
+              class="input-field input-medium-px"
+              placeholder="Enter text (Medium, px)"
+            />
+            <label for="input-large-px">Large Input (px)</label>
+            <input
+              type="text"
+              id="input-large-px"
+              class="input-field input-large-px"
+              placeholder="Enter text (Large, px)"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>EM with different parents</h2>
+        <p>
+          em font-size is relative to the parent; padding/margin in em is
+          relative to the element’s own font-size.
+        </p>
+
+        <div class="unit-grid">
+          <div class="card">
+            <span class="badge">em (parent 14px)</span>
+            <div class="parent-14">
+              <label for="input-small-em-14">Small Input (em)</label>
+              <input
+                type="text"
+                id="input-small-em-14"
+                class="input-field input-small-em"
+                placeholder="Enter text (Small, em with parent 14px)"
+              />
+
+              <label for="input-medium-em-14">Medium Input (em)</label>
+              <input
+                type="text"
+                id="input-medium-em-14"
+                class="input-field input-medium-em"
+                placeholder="Enter text (Medium, em with parent 14px)"
+              />
+
+              <label for="input-large-em-14">Large Input (em)</label>
+              <input
+                type="text"
+                id="input-large-em-14"
+                class="input-field input-large-em"
+                placeholder="Enter text (Large, em with parent 14px)"
+              />
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="badge">em (parent 20px)</span>
+            <div class="parent-20">
+              <label for="input-small-em-20">Small Input (em)</label>
+              <input
+                type="text"
+                id="input-small-em-20"
+                class="input-field input-small-em"
+                placeholder="Enter text (Small, em with parent 20px)"
+              />
+
+              <label for="input-medium-em-20">Medium Input (em)</label>
+              <input
+                type="text"
+                id="input-medium-em-20"
+                class="input-field input-medium-em"
+                placeholder="Enter text (Medium, em with parent 20px)"
+              />
+
+              <label for="input-large-em-20">Large Input (em)</label>
+              <input
+                type="text"
+                id="input-large-em-20"
+                class="input-field input-large-em"
+                placeholder="Enter text (Large, em with parent 20px)"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Percent padding (%)</h2>
+        <p>
+          Padding in % is based on the element’s width. Change the Input width
+          slider above.
+        </p>
+        <label for="input-percent"
+          >Padding in % (relative to element width)</label
+        >
+        <input
+          type="text"
+          id="input-percent"
+          class="input-field input-percent"
+          placeholder="Enter text (padding in %)"
+        />
+      </section>
+
+      <section>
+        <h2>Viewport units (vw)</h2>
+        <p>Resize the browser window; vw scales with viewport width.</p>
+        <label for="input-vw">Font-size and padding in vw</label>
+        <input
+          type="text"
+          id="input-vw"
+          class="input-field input-vw"
+          placeholder="Enter text (vw-based)"
+        />
+      </section>
+
+      <section>
+        <!-- Character width units (ch) -->
+        <section>
+          <h2>Character width units (ch)</h2>
+          <p>
+            “Glyph” means the drawn shape of a character in a font. The ch unit equals the width of the “0” glyph.
+            With a monospace font, 1ch ≈ 1 character; with proportional fonts it’s an approximation.
+          </p>
+        
+          <div class="ch-demo">
+            <label for="input-ch-20">Width: 20ch (≈ 20 characters)</label>
+            <input
+              type="text"
+              id="input-ch-20"
+              class="input-field input-ch-mono input-ch-20"
+              placeholder="Try typing about 20 characters"
+            />
+        
+            <label for="input-ch-30">Width: 30ch (≈ 30 characters)</label>
+            <input
+              type="text"
+              id="input-ch-30"
+              class="input-field input-ch-mono input-ch-30"
+              placeholder="Try typing about 30 characters"
+            />
+        
+            <small class="note">Tip: Increase the root font-size (rem control) and notice that 1ch grows proportionally.</small>
+          </div>
+        </section>
+        <p>ch is based on the width of the “0” glyph of the current font.</p>
+        <label for="input-ch">Font-size and padding in ch</label>
+        <input
+          type="text"
+          id="input-ch"
+          class="input-field input-ch"
+          placeholder="Enter text (ch-based)"
+        />
+      </section>
+    </div>
+
+    <script>
+      const htmlEl = document.documentElement;
+      const rootSlider = document.getElementById("root-size-slider");
+      const rootLabel = document.getElementById("current-root-size");
+      const parentSlider = document.getElementById("parent-size-slider");
+      const parentLabel = document.getElementById("current-parent-size");
+      const parentTarget = document.querySelector(".em-control-target");
+      const widthSlider = document.getElementById("width-slider");
+      const widthLabel = document.getElementById("current-width");
+      const inputs = document.querySelectorAll(".input-field");
+
+      function setRoot(px) {
+        htmlEl.style.fontSize = px + "px";
+        rootLabel.textContent = px + "px";
+      }
+
+      function setParent(px) {
+        parentTarget.style.fontSize = px + "px";
+        parentLabel.textContent = px + "px";
+      }
+
+      function setWidth(px) {
+        const inputs = document.querySelectorAll('.input-field');
+        inputs.forEach((el) => {
+          // Use a CSS variable that CSS can cap to the container width
+          el.style.setProperty('--demo-width', px + 'px');
+        });
+        const widthLabel = document.getElementById('current-width');
+        widthLabel.textContent = px + 'px';
+      }
+
+      // Initialize from computed
+      setRoot(parseInt(getComputedStyle(htmlEl).fontSize, 10));
+      setParent(parseInt(getComputedStyle(parentTarget).fontSize, 10));
+      setWidth(parseInt(widthSlider.value, 10));
+
+      rootSlider.addEventListener("input", (e) =>
+        setRoot(parseInt(e.target.value, 10))
+      );
+      parentSlider.addEventListener("input", (e) =>
+        setParent(parseInt(e.target.value, 10))
+      );
+      widthSlider.addEventListener("input", (e) =>
+        setWidth(parseInt(e.target.value, 10))
+      );
+
+      document.querySelectorAll("[data-root]").forEach((btn) => {
+        btn.addEventListener("click", () =>
+          setRoot(parseInt(btn.dataset.root, 10))
+        );
+      });
+    </script>
+  </body>
+</html>
